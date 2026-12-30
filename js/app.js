@@ -1,0 +1,69 @@
+import { LINKS } from './datos.js'
+import { S, t, ico, guardar, aviso } from './util.js'
+import * as V from './vistas.js'
+import * as B from './reserva.js'
+import { panel, mueveDia, irA } from './panel.js'
+import { boton, enlace } from './whatsapp.js'
+import { opciones, cobrar, resolver, logoPago } from './pagos.js'
+const $ = (q, d = document) => d.querySelector(q)
+let compra = { via: 'mp', met: 'tarjeta' }
+const PRIN = () => [['', 'House', t('Inicio', 'Home')], ['estilos', 'LayoutGrid', t('Estilos', 'Styles')], ['reservar', 'CalendarPlus', t('Reservar', 'Book')], ['tienda', 'ShoppingBag', t('Tienda', 'Shop')], ['cita', 'Ticket', t('Mi cita', 'My booking')]] // always five
+const MAS = () => [['cartel', 'Images', t('Cartel de estilos', 'Style poster')], ['cuidado', 'Droplets', t('Aceite y cuidado', 'Oil and care')], ['carrito', 'ShoppingCart', t('Mi pedido', 'My order')], ['panel/agenda', 'LayoutDashboard', t('Panel del salón', 'Salon panel')]]
+const FUERA = () => [[enlace(t('Hola. Quiero una cita.', 'Hello. I would like an appointment.')), 'WhatsApp', 'WhatsApp'], [LINKS.ig, 'Instagram', 'Instagram'], [LINKS.fb, 'Facebook', 'Facebook'], [LINKS.mapa, 'MapPin', t('Cómo llegar', 'Directions')], [LINKS.resenas, 'Star', t('Reseñas en Google', 'Google reviews')], [LINKS.tel, 'Phone', t('Llamar', 'Call')]]
+const ruta = () => location.hash.replace(/^#\/?/, '').split('/')
+const item = ([h, i, n], act) => `<a href="#/${h}" ${act === h.split('/')[0] ? 'aria-current="page"' : ''}>${ico(i)}<span>${n}</span></a>`
+const lengua = () => `<div class="len" role="group" aria-label="${t('Idioma', 'Language')}">${[['es', 'Español'], ['en', 'English']].map(([v, n]) => `<button data-a="lang" data-v="${v}" lang="${v}" aria-pressed="${S.lang === v}">${n}</button>`).join('')}</div>`
+const enlaces = (act) => `<nav aria-label="${t('Principal', 'Main')}">${PRIN().map((x) => item(x, act)).join('')}</nav><nav aria-label="${t('Más', 'More')}">${MAS().map((x) => item(x, act)).join('')}</nav><nav class="fuera" aria-label="${t('Contacto', 'Contact')}">${FUERA().map(([h, i, n]) => `<a href="${h}" ${h.startsWith('tel') ? '' : 'target="_blank" rel="noopener"'}>${ico(i)}<span>${n}</span></a>`).join('')}</nav>`
+function marco(act) {
+  $('#lado').innerHTML = `<a class="logo" href="#/"><img src="img/logo/horizontal-oscuro.svg" alt="Exotic & African Hair" width="196" height="100"></a>${enlaces(act)}<div class="lado-p">${lengua()}<p class="lado-pg">${logoPago('mp')}${logoPago('stripe')}${logoPago('paypal')}</p></div>`
+  $('#arriba').innerHTML = `<a class="logo" href="#/"><img src="img/logo/horizontal.svg" alt="Exotic & African Hair" width="132" height="68"></a><button class="ib" data-a="menu" aria-expanded="false" aria-controls="hoja" aria-label="${t('Abrir menú', 'Open menu')}">${ico('Menu')}</button>`
+  $('#abajo').innerHTML = PRIN().map(([h, i, n]) => `<a href="#/${h}" class="${h === 'reservar' ? 'centro' : ''}" ${act === h ? 'aria-current="page"' : ''}>${ico(i)}<span>${n}</span></a>`).join('')
+  $('#hoja').innerHTML = `<div class="hoja-c">${enlaces(act)}${lengua()}</div>`
+  $('#cinta').innerHTML = `${t('Vista previa de diseño. No es el sitio oficial, no cobra y no guarda datos.', 'Design preview. Not the official site: it charges nothing and stores no data.')} <a href="https://mustaphaukizuru.com" target="_blank" rel="noopener">Mustapha Ukizuru</a>`
+  $('#flota').innerHTML = boton()
+}
+let antes = ''
+function pinta({ foco = false } = {}) {
+  const [a = '', b] = ruta(), m = $('#main'), act = document.activeElement, clave = act?.dataset?.a ? [act.dataset.a, act.dataset.k, act.dataset.v] : null, y = scrollY
+  if (a === 'reservar' && b) { B.empezar(b); history.replaceState(null, '', '#/reservar') }
+  document.documentElement.lang = S.lang === 'es' ? 'es-MX' : 'en'
+  marco(a); document.body.dataset.r = a || 'inicio'
+  m.innerHTML = a === '' ? V.inicio() : a === 'estilos' ? V.estilos() : a === 'estilo' ? V.detalle(b) : a === 'cartel' ? V.cartel() : a === 'reservar' ? B.reservar() : a === 'tienda' ? V.tienda() : a === 'carrito' ? V.carrito(opciones(compra.via, compra.met)) : a === 'pagado' && S.pedido ? V.pagado(S.pedido) : a === 'cuidado' ? V.cuidado() : a === 'cita' ? B.cita() : a === 'panel' ? panel(b || 'agenda') : V.detalle(0)
+  const h = $('h1', m); document.title = `${h ? h.textContent.trim() + ' · ' : ''}Exotic & African Hair`
+  const lugar = a + (b || '') + (a === 'reservar' ? B.R().paso : '')
+  if (lugar !== antes || foco) { scrollTo(0, 0); if (antes) h?.focus({ preventScroll: true }) } else { scrollTo(0, y); if (clave) [...m.querySelectorAll('[data-a]')].find((e) => e.dataset.a === clave[0] && e.dataset.k === clave[1] && e.dataset.v === clave[2])?.focus({ preventScroll: true }) }
+  antes = lugar
+  $('.pasos .on', m)?.scrollIntoView({ block: 'nearest', inline: 'center' })
+}
+const abreHoja = (si) => { const h = $('#hoja'); h.classList.toggle('ver', si); h.inert = !si; $('[data-a=menu]')?.setAttribute('aria-expanded', si); document.body.classList.toggle('quieto', si) }
+const suma = (id, n) => { S.carrito[id] = Math.max(0, (S.carrito[id] || 0) + n); guardar() }
+const demo = (k, v) => { V.cambiaDemo(k, v); $('#demo-fig').innerHTML = V.figDemo(); document.querySelectorAll(`[data-a="demo-${k}"]`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)) }
+const A = {
+  lang: (v) => { S.lang = v; guardar(); abreHoja(false); pinta() }, menu: () => abreHoja(!$('#hoja').classList.contains('ver')),
+  wa: () => { const m = $('#wa-menu'); m.hidden = !m.hidden; $('.wa-bt').setAttribute('aria-expanded', !m.hidden) },
+  'demo-color': (v) => demo('color', v), 'demo-largo': (v) => demo('largo', v), 'demo-tam': (v) => demo('tam', v),
+  'f-q': (v) => { S.filtro.q = v; pinta() }, 'f-tipo': (v) => { S.filtro.tipo = v; pinta() }, 'f-tiempo': () => { S.filtro.tiempo = S.filtro.tiempo ? 0 : 180; pinta() }, 'f-tienda': (v) => { S.filtro.tienda = v; pinta() }, 'f-limpia': () => { S.filtro = { q: 'todos', tipo: 'todos', tiempo: 0 }; pinta() },
+  r: (v, k) => { B.poner(k, v); pinta() }, 'r-edad': (v) => { B.poner('edad', v); pinta() }, 'r-estilo': (v) => { B.poner('estilo', v); B.R().paso = 3; pinta() },
+  'r-color': (v) => { B.poner('color', v); pinta() }, 'r-color2': (v) => { B.poner('color2', v); pinta() }, 'r-dos': () => { const r = B.R(); r.dos = r.dos ? 0 : 1; r.color2 = r.dos ? '27' : null; pinta() },
+  'r-extra': (v) => { const x = B.R().extras; x[v] ? delete x[v] : (x[v] = 1); B.R().hora = null; pinta() }, 'r-fecha': (v) => { B.R().fecha = v; B.R().hora = null; pinta() }, 'r-hora': (v) => { B.R().hora = +v; pinta() },
+  via: (v) => { const r = ruta()[0] === 'carrito' ? compra : B.R(); r.via = v; r.met = { mp: 'tarjeta', stripe: 'tarjeta', paypal: 'cuenta' }[v]; pinta() }, metodo: (v) => { (ruta()[0] === 'carrito' ? compra : B.R()).met = v; pinta() },
+  sigue: () => { B.R().paso++; pinta() }, atras: () => { B.R().paso--; pinta() }, ir: (v) => { B.R().paso = +v; pinta() },
+  apartar: () => B.apartar((c) => { if (!c) { pinta(); return aviso(t('Esa hora se acaba de ocupar. Elige otra.', 'That time was just taken. Choose another.')) } irA(c.fecha); location.hash = '#/cita' }),
+  agregar: (v) => { suma(v, 1); aviso(t('Agregado a tu pedido', 'Added to your order')); pinta() }, menos: (v) => { suma(v, -1); pinta() },
+  'pagar-pedido': (v) => cobrar({ via: compra.via, met: compra.met, monto: +v, concepto: t('Pedido de la tienda', 'Shop order'), listo: (p) => { S.carrito = {}; S.pedido = p; guardar(); location.hash = '#/pagado' } }),
+  cerrar: () => $('#dialogo').close(), aprobar: () => resolver(true), rechazar: () => resolver(false),
+  dia: (v) => { mueveDia(+v); pinta() }, 'wa-ver': (v) => { S.wa = v; pinta() }, 'wa-auto': (v) => { S.autos[v] = S.autos[v] ? 0 : 1; guardar(); aviso(S.autos[v] ? t('Mensaje activado', 'Message on') : t('Mensaje en pausa', 'Message paused')) },
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]')
+  if (b && b.type !== 'checkbox') { e.preventDefault(); A[b.dataset.a]?.(b.dataset.v, b.dataset.k); return }
+  if (!e.target.closest('[data-wa]')) { const m = $('#wa-menu'); if (m && !m.hidden) A.wa() }
+  if (e.target.id === 'dialogo') e.target.close()
+  if (e.target.id === 'hoja' || e.target.closest('#hoja a')) abreHoja(false)
+})
+document.addEventListener('change', (e) => { const b = e.target; if (b.type === 'checkbox' && b.dataset.a) A[b.dataset.a]?.(b.dataset.v) })
+document.addEventListener('input', (e) => { if (e.target.dataset.i) B.R()[e.target.dataset.i] = e.target.value })
+document.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.dataset.f === 'numero') { const n = +e.target.n.value; if (n) location.hash = `#/estilo/${n}`; else e.target.n.focus() } })
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { abreHoja(false); const m = $('#wa-menu'); if (m && !m.hidden) A.wa() } })
+addEventListener('hashchange', () => { abreHoja(false); if ($('#dialogo').open) $('#dialogo').close(); pinta() })
+pinta(); abreHoja(false)
