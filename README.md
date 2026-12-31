@@ -11,11 +11,13 @@ Vista previa de diseño para un salón de trenzas en la Ciudad de México. La pr
 | | |
 |---|---|
 | **Cartel numerado** | 36 estilos: ella, él, niñez y mayores. Escribe el número y abre su ficha |
-| **Reserva en seis pasos** | Quién, estilo, diseño (tamaño, largo, color, puntas), extras, horario y pago |
+| **Reserva en seis pasos** | Quién, estilo, diseño (tamaño, largo, color, puntas), extras, horario y datos |
+| **Pago en cuatro pasos** | Revisa, método, paga y listo. Con pantallas de confirmando, rechazado y pendiente |
+| **Lista de precios** | Estilos, extras y productos. Cada renglón dice si el precio es real, de ejemplo o por confirmar |
 | **Diseñador en vivo** | Las trenzas cambian al elegir color, dos tonos, largo y tono de piel |
 | **Horarios reales** | Solo aparecen las horas en que el estilo termina antes del cierre |
 | **Tienda** | Productos vistos en las repisas del salón, con pedido y pago |
-| **Pagos** | Mercado Pago (tarjeta, SPEI, OXXO), Stripe (tarjeta, Apple Pay, Google Pay) y PayPal, simulados |
+| **Métodos** | Mercado Pago (tarjeta, SPEI, OXXO), Stripe (Apple Pay, Google Pay, tarjeta de otro país) y PayPal, simulados |
 | **WhatsApp Business** | Enlaces con el mensaje escrito y seis mensajes automáticos de muestra |
 | **Panel del salón** | Agenda, cobros, WhatsApp, existencias y menú |
 
@@ -34,7 +36,7 @@ npx serve .
 | `js/datos.js` | Estilos, precios, colores, aceites, productos, equipo |
 | `js/reserva.js` | La reserva, los horarios y la cita |
 | `js/figura.js` | El dibujo de las trenzas |
-| `js/pagos.js` | Los tres métodos de pago, en modo de prueba |
+| `js/pagos.js` | Los cuatro pasos del pago y la pantalla de cada método, en modo de prueba |
 | `js/whatsapp.js` | Mensajes y enlaces de WhatsApp |
 | `js/panel.js` | El panel del salón |
 

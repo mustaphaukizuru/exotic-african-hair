@@ -108,7 +108,16 @@ export const EQUIPO = [
   { id: 'solomon', nom: 'Solomon', rol: ['Locs, cornrows y barbería', 'Locs, cornrows and barbering'], tono: '#1E2A5E' },
 ]
 export const PAGOS = [
-  { id: 'mp', nom: 'Mercado Pago', de: ['De Mercado Libre', 'By Mercado Libre'], tono: '#009EE3', met: [['tarjeta', ['Tarjeta', 'Card'], ['Crédito o débito', 'Credit or debit'], 'CreditCard'], ['spei', ['SPEI', 'SPEI'], ['Transferencia desde tu banco', 'Transfer from your bank'], 'Landmark'], ['oxxo', ['OXXO', 'OXXO'], ['Efectivo en caja', 'Cash at the register'], 'Store']] },
-  { id: 'stripe', nom: 'Stripe', de: ['Tarjetas de cualquier país', 'Cards from any country'], tono: '#635BFF', met: [['tarjeta', ['Tarjeta', 'Card'], ['Visa, Mastercard, Amex', 'Visa, Mastercard, Amex'], 'CreditCard'], ['billetera', ['Apple Pay o Google Pay', 'Apple Pay or Google Pay'], ['Desde tu celular', 'From your phone'], 'Smartphone']] },
-  { id: 'paypal', nom: 'PayPal', de: ['Para quien viene de viaje', 'For people visiting'], tono: '#003087', met: [['cuenta', ['Cuenta PayPal', 'PayPal account'], ['Pagas en tu moneda', 'Pay in your currency'], 'Wallet']] },
+  { id: 'mp', nom: 'Mercado Pago', tono: '#009EE3' },
+  { id: 'stripe', nom: 'Stripe', tono: '#635BFF' },
+  { id: 'paypal', nom: 'PayPal', tono: '#003087' },
+]
+/** What the client chooses. via = company that collects it. lento = the money arrives later. */
+export const METODOS = [
+  { id: 'tarjeta', via: 'mp', grupo: 'mx', ico: 'CreditCard', nom: ['Tarjeta', 'Card'], det: ['Crédito o débito', 'Credit or debit'], cuando: ['Al momento', 'Right away'] },
+  { id: 'spei', via: 'mp', grupo: 'mx', ico: 'Landmark', nom: ['Transferencia SPEI', 'SPEI transfer'], det: ['Desde la app de tu banco', 'From your bank’s app'], cuando: ['Más tarde', 'Later'], lento: 1 },
+  { id: 'oxxo', via: 'mp', grupo: 'mx', ico: 'Store', nom: ['Efectivo en OXXO', 'Cash at OXXO'], det: ['Pagas en caja con un código', 'Pay at the register with a code'], cuando: ['Más tarde', 'Later'], lento: 1 },
+  { id: 'billetera', via: 'stripe', grupo: 'otro', ico: 'Smartphone', nom: ['Apple Pay o Google Pay', 'Apple Pay or Google Pay'], det: ['Con tu rostro o tu huella', 'With your face or fingerprint'], cuando: ['Al momento', 'Right away'] },
+  { id: 'extranjera', via: 'stripe', grupo: 'otro', ico: 'Globe', nom: ['Tarjeta de otro país', 'Card from another country'], det: ['Visa, Mastercard o Amex', 'Visa, Mastercard or Amex'], cuando: ['Al momento', 'Right away'] },
+  { id: 'paypal', via: 'paypal', grupo: 'otro', ico: 'Wallet', nom: ['PayPal', 'PayPal'], det: ['Con tu cuenta', 'With your account'], cuando: ['Al momento', 'Right away'] },
 ]
