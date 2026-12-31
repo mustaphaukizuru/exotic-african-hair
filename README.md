@@ -11,17 +11,19 @@ Vista previa de diseño para un salón de trenzas en la Ciudad de México. La pr
 | | |
 |---|---|
 | **Cartel numerado** | 36 estilos: ella, él, niñez y mayores. Escribe el número y abre su ficha |
-| **Reserva en seis pasos** | Quién, estilo, diseño (tamaño, largo, color, puntas), extras, horario y datos |
+| **Sitio** | Encabezado, pie, carrusel de estilos, reseñas, blog y página del salón. La barra lateral es solo del panel |
+| **Reserva en siete pasos** | Quién, estilo, diseño (tamaño, largo, color, puntas), extras, horario, datos y pago del 10% |
+| **Pago final** | El 90% restante se paga al terminar el servicio, en el salón o desde «Mi cita» |
 | **Pago en cuatro pasos** | Revisa, método, paga y listo. Con pantallas de confirmando, rechazado y pendiente |
 | **Lista de precios** | Estilos, extras y productos. Cada renglón dice si el precio es real, de ejemplo o por confirmar |
 | **Diseñador en vivo** | Las trenzas cambian al elegir color, dos tonos, largo y tono de piel |
 | **Horarios reales** | Solo aparecen las horas en que el estilo termina antes del cierre |
 | **Tienda** | Productos vistos en las repisas del salón, con pedido y pago |
 | **Métodos** | Mercado Pago (tarjeta, SPEI, OXXO), Stripe (Apple Pay, Google Pay, tarjeta de otro país) y PayPal, simulados |
-| **WhatsApp Business** | Enlaces con el mensaje escrito y seis mensajes automáticos de muestra |
+| **WhatsApp Business** | Enlaces con el mensaje escrito y siete mensajes automáticos de muestra |
 | **Panel del salón** | Agenda, cobros, WhatsApp, existencias y menú |
 
-Español e inglés. Teléfono, tableta y computadora. Cinco iconos fijos abajo en el celular y menú lateral en la computadora.
+Español e inglés. Teléfono, tableta y computadora. Cinco iconos fijos abajo en el celular. El movimiento se puede pausar y se apaga si tu equipo pide menos movimiento.
 
 ## Cómo está hecho / How it is built
 
@@ -39,6 +41,9 @@ npx serve .
 | `js/pagos.js` | Los cuatro pasos del pago y la pantalla de cada método, en modo de prueba |
 | `js/whatsapp.js` | Mensajes y enlaces de WhatsApp |
 | `js/panel.js` | El panel del salón |
+| `js/sitio.js` | Encabezado, pie, inicio y página del salón |
+| `js/blog.js` | Seis artículos en borrador, en español e inglés |
+| `js/movimiento.js` | Carrusel, entradas y transiciones |
 
 ## Conectar cobros reales / Connecting real payments
 
@@ -55,6 +60,8 @@ Las cuentas de los tres proveedores deben estar a nombre del salón. Las llaves 
 - Los precios y tiempos de los estilos salen de la página pública de citas del salón (30 de diciembre de 2026). Los cortes y las trenzas de boxeadora aparecen como «por confirmar».
 - Los precios de extras y productos, las existencias y las clientas del panel son ejemplos.
 - La dirección y el horario están por confirmar con el salón.
+- Calificación, número de reseñas y la cita textual: perfil de Google del salón, 30 de diciembre de 2026. No hay reseñas inventadas.
+- Los artículos del blog son borradores para que el salón los revise.
 
 ## Derechos / Rights
 

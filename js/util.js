@@ -4,14 +4,14 @@ const CLAVE = 'exotic-vista-previa'
 const VALIDO = 2
 const guardado = (() => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {} } catch { return {} } })()
 if (guardado.v !== VALIDO) guardado.carrito = {}
-export const S = { lang: guardado.lang || (navigator.language?.startsWith('es') ? 'es' : 'en'), citas: guardado.citas || [], carrito: guardado.carrito || {}, pagos: guardado.pagos || [], filtro: { q: 'todos', tipo: 'todos', tiempo: 0 }, res: null, wa: 'confirmacion', autos: guardado.autos || { confirmacion: 1, recordatorio: 1, cuidado: 1, aceite: 1, retiro: 1, resena: 0 } }
+export const S = { lang: guardado.lang || (navigator.language?.startsWith('es') ? 'es' : 'en'), citas: guardado.citas || [], carrito: guardado.carrito || {}, pagos: guardado.pagos || [], filtro: { q: 'todos', tipo: 'todos', tiempo: 0 }, res: null, wa: 'confirmacion', autos: guardado.autos || { confirmacion: 1, recordatorio: 1, resto: 1, cuidado: 1, aceite: 1, retiro: 1, resena: 0 } }
 /** Everything stays in this browser. There is no server behind this preview. */
 export const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ v: VALIDO, lang: S.lang, citas: S.citas, carrito: S.carrito, pagos: S.pagos, autos: S.autos })) } catch { /* private mode */ } }
 export const t = (es, en) => (S.lang === 'es' ? es : en)
 export const tt = (par) => (par ? par[S.lang === 'es' ? 0 : 1] : '')
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 export const ico = (n, c = '') => `<span class="ico ${c}" aria-hidden="true">${ICONOS[n] || ''}</span>`
-export const dinero = (n) => 'MX$' + Math.round(n).toLocaleString('en-US')
+export const dinero = (n) => (n < 0 ? '\u2212' : '') + 'MX$' + Math.abs(Math.round(n)).toLocaleString('en-US')
 export const dura = (m) => { const h = Math.floor(m / 60), x = m % 60; return h ? `${h}\u00a0h${x ? `\u00a0${String(x).padStart(2, '0')}` : ''}` : `${x}\u00a0min` }
 export const reloj = (m) => { const h = Math.floor(m / 60), x = String(m % 60).padStart(2, '0'); return S.lang === 'es' ? `${h}:${x}` : `${h % 12 || 12}:${x} ${h >= 12 ? 'PM' : 'AM'}` }
 export const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
