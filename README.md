@@ -50,7 +50,7 @@ Las cuentas de los tres proveedores deben estar a nombre del salón. Las llaves 
 
 ## Datos
 
-- Los precios y tiempos de los estilos salen de la página pública de citas del salón (30 de diciembre de 2026). Los cortes aparecen como «por confirmar».
+- Los precios y tiempos de los estilos salen de la página pública de citas del salón (30 de diciembre de 2026). Los cortes y las trenzas de boxeadora aparecen como «por confirmar».
 - Los precios de extras y productos, las existencias y las clientas del panel son ejemplos.
 - La dirección y el horario están por confirmar con el salón.
 

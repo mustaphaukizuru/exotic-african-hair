@@ -6,7 +6,7 @@ import { paleta } from './vistas.js'
 import { opciones, cobrar } from './pagos.js'
 import { enlace, resumen, PLANTILLAS, chat } from './whatsapp.js'
 const PASOS = () => [t('Quién', 'Who'), t('Estilo', 'Style'), t('Diseño', 'Design'), t('Extras', 'Extras'), t('Horario', 'Time'), t('Pago', 'Payment')]
-const nueva = () => ({ paso: 1, edad: null, q: 'todos', estilo: null, tam: null, largo: 'media', color: '1B', color2: null, dos: 0, puntas: 'selladas', piel: PIELES[2], fibra: 'sintetico', extras: {}, aceite: 'ligero', con: 'anna', fecha: null, hora: null, nombre: '', tel: '', modo: 'anticipo', via: 'mp', met: 'tarjeta' })
+const nueva = () => ({ paso: 1, edad: null, q: 'todos', estilo: null, tam: null, largo: 'media', color: '1B', color2: null, dos: 0, puntas: 'selladas', piel: PIELES[1], fibra: 'sintetico', extras: {}, aceite: 'ligero', con: 'anna', fecha: null, hora: null, nombre: '', tel: '', modo: 'anticipo', via: 'mp', met: 'tarjeta' })
 export const R = () => (S.res ||= nueva())
 const menor = (r) => ['bebe', 'ninez', 'joven'].includes(r.edad)
 export function empezar(arg) {
@@ -52,7 +52,7 @@ export function apartar(alListo) {
   if (!monto) return cita(null)
   cobrar({ via: r.via, met: r.met, monto, concepto: `${tt(e.nom)} · ${fecha(r.fecha, { day: 'numeric', month: 'long' })}, ${reloj(r.hora)}`, listo: cita })
 }
-export const EJEMPLO = () => { const d = new Date(); d.setDate(d.getDate() + 5); return { id: 'EX-7K2M', nombre: 'Itzel Ramírez', estilo: 1, edad: 'adulto', tam: 'Medium', largo: 'cintura', largoTxt: t('cintura', 'waist'), color: '1B', color2: '27', puntas: 'selladas', piel: PIELES[2], extras: { aceite: 1 }, aceite: 'nutritivo', con: 'Anna', conId: 'anna', fecha: iso(d), hora: 690, min: 270, total: 3680, pagado: 368, via: 'mp', ej: 1 } }
+export const EJEMPLO = () => { const d = new Date(); d.setDate(d.getDate() + 5); return { id: 'EX-7K2M', nombre: 'Itzel Ramírez', estilo: 1, edad: 'adulto', tam: 'Medium', largo: 'cintura', largoTxt: t('cintura', 'waist'), color: '1B', color2: '27', puntas: 'selladas', piel: PIELES[1], extras: { aceite: 1 }, aceite: 'nutritivo', con: 'Anna', conId: 'anna', fecha: iso(d), hora: 690, min: 270, total: 3680, pagado: 368, via: 'mp', ej: 1 } }
 export function cita() {
   const c = S.citas[0] || EJEMPLO(), e = estilo(c.estilo), via = PAGOS.find((p) => p.id === c.via), otras = S.citas.slice(1, 5), pl = PLANTILLAS(c).confirmacion
   const [ds, dsf] = (() => { const d = deIso(c.fecha), z = (m) => { const x = new Date(d); x.setMinutes(m); return iso(x).replace(/-/g, '') + 'T' + String(x.getHours()).padStart(2, '0') + String(x.getMinutes()).padStart(2, '0') + '00' }; return [z(c.hora), z(c.hora + c.min)] })()
